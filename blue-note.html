@@ -10,13 +10,13 @@
 <link rel="stylesheet" href="mode-switch.css">
 <style>*{box-sizing:border-box}
 :root{--paper:#f7f0da;--ink:#081b2b;--accent:#004fc2}
-body{background:var(--paper);color:var(--ink);width:min(92%,1190px);margin:auto;font:18px/1.48 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em}
+body{background:var(--paper);color:var(--ink);width:min(92%,1540px);margin:auto;font:18px/1.48 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--accent)}
 header,nav,footer,.meta{display:flex;align-items:center;justify-content:space-between}
 header{padding:25px 0;border-bottom:4px solid}
 nav{gap:clamp(15px,3vw,45px)}
-nav a,footer a,.duo .listen,.essay,#speaking > a{text-decoration:none}
+nav a,footer a,.essay,#speaking > a{text-decoration:none}
 nav,footer{font-weight:700;font-size:16px}
 .signature,img,svg{display:block;max-width:100%}
 @media(prefers-reduced-motion:no-preference){
@@ -25,40 +25,75 @@ nav,footer{font-weight:700;font-size:16px}
 .signature path:last-child{animation-duration:1s;animation-delay:.87s}
 @keyframes sign{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}}
 h1,h2,h3,p,figure{margin:0}
-.cover{display:grid;grid-template-columns:50% 50%;grid-template-rows:1fr auto;container-type:inline-size}
+.cover{display:grid;grid-template-columns:52% 48%;grid-template-rows:1fr auto;container-type:inline-size}
 .title,.intro{padding-right:4cqw}
 .meta,h2{font:bold 14px/1.15 Arial;text-transform:uppercase;letter-spacing:.09em}
 .meta{padding-top:2.3cqw}
 
-h1{font:bold 13.8cqw/.8 Arial;letter-spacing:-.066em;margin:3.5cqw 0 0 -.055em}
+h1{font:bold 14.8cqw/.8 Arial;letter-spacing:-.066em;margin:4cqw 0 0 -.055em}
 em{font-style:italic}
 h1 em{display:block;color:var(--accent);font-style:normal}
 .photos{grid-column:2;grid-row:1/3;position:relative;padding:0;cursor:pointer;border:none;background:var(--tint);overflow:hidden}
 .photos img,.duo img{width:100%;object-fit:cover;filter:grayscale(1) contrast(1.32);mix-blend-mode:multiply}
 .photos img{position:absolute;inset:0;height:100%;object-position:50% 32%}
 .photos:focus-visible{outline:4px solid var(--paper);outline-offset:-7px}
-.intro{padding:2.6cqw 0 2.3cqw;font-weight:bold}
+.intro{padding:3cqw 0 2.3cqw;font-weight:bold}
 .intro p{font-size:3.35cqw;line-height:.98;letter-spacing:-.055em}
-.duo .listen{display:inline-flex;align-items:center;gap:.7em;color:var(--accent);margin-top:2cqw;font-size:16px}
-.listen b{font-size:13px}.duo .listen:hover{text-decoration:underline}
 section:not(.cover),footer{border-top:3px solid;padding:44px 0}
 section:not(.cover){display:grid;grid-template-columns:24% 76%;row-gap:18px}
 section:not(.cover)>:not(h2){grid-column:2}
 h2{color:var(--accent);padding-top:5px}
-p+p,.duo .listen{margin-top:1em}
+p+p{margin-top:1em}
 .notes p{max-width:765px;font-size:clamp(20px,2vw,27px);line-height:1.28}
-.notes .press{font-size:17px}
+.notes .press{font-size:19px}
 p a,.duo a,aside a{color:var(--accent)}
 h3,#speaking > a,.harvard{font-size:clamp(26px,3vw,43px);line-height:1.03;font-weight:bold;letter-spacing:-.06em}
 .essay,#speaking > a{display:flex;justify-content:space-between;gap:15px}
 .essay p{margin-top:12px;max-width:620px}
 .essay span,#speaking > a:after{font:30px Arial;color:var(--accent)}
 #speaking > a:after{content:"↗"}
-#speaking > * + *{border-top:1px solid;padding-top:20px}
+#speaking > :is(.harvard,a){border-top:1px solid;padding-top:20px}
+section#speaking,section#music{grid-template-columns:39% 61%}
+section#speaking > .speaker-rail{grid-column:1;grid-row:1 / span 4;padding-right:10%}
+.speaker-gallery{margin-top:22px}
+.speaker-gallery button{border:0;padding:0;cursor:pointer;color:var(--accent);background:none}
+.speaker-gallery :is(.speaker-photo,.thumb){display:block;width:100%;background:var(--tint);isolation:isolate;position:relative;overflow:hidden}
+.speaker-gallery img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.32);mix-blend-mode:multiply}
+/* Square crops stay consistent between the main photograph and the contact sheet. */
+.speaker-gallery img[src$="commerce-next.jpg"]{transform:scale(2.38);transform-origin:52% 27%}
+.speaker-gallery img[src$="hbs-room.jpg"]{object-position:60% center;filter:grayscale(1) brightness(1.13) contrast(1.08)}
+.speaker-gallery img[src$="hbs-room.jpg"] + .depth{
+ position:absolute;inset:0;pointer-events:none;
+ -webkit-backdrop-filter:blur(1px);backdrop-filter:blur(1px);
+ --vignette:radial-gradient(ellipse farthest-corner at 56% 52%,transparent 0%,#0004 35%,#000b 76%,black 100%);
+ -webkit-mask-image:var(--vignette);mask-image:var(--vignette);
+}
+/* Seated attendee in the square HBS crop. */
+.speaker-gallery button:has(> img[src$="hbs-room.jpg"]){container-type:inline-size}
+.speaker-gallery button:has(> img[src$="hbs-room.jpg"])::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ --face:radial-gradient(ellipse 8% 9% at 36.5% 83%,black 55%,transparent 100%);
+ --name-card:radial-gradient(ellipse 8% 4.5% at 50% 98%,#0009 55%,transparent 100%);
+ -webkit-mask-image:var(--face),var(--name-card);mask-image:var(--face),var(--name-card);
+ -webkit-backdrop-filter:blur(.65cqw);backdrop-filter:blur(.65cqw);
+}
+.speaker-thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:2%;margin-top:2%}
+.thumb[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
+.thumb:hover img{filter:grayscale(1) brightness(1.3)}
+.speaker-gallery figcaption{display:flex;align-items:center;border-bottom:1px solid}
+.speaker-gallery output{margin-right:auto;font:bold 13px monospace;letter-spacing:.05em}
+.speaker-gallery figcaption button{width:44px;height:44px;font:24px Arial}
+.speaker-gallery figcaption button:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:740px){
+ section#speaking > .speaker-rail{padding:0}
+ .speaker-gallery{margin-top:16px}
+
+}
 small{display:block;font:16px/1.4 Arial;letter-spacing:-.02em;margin-top:7px}
-.duo{display:grid;grid-template-columns:46% 50%;justify-content:space-between;align-items:start}
-.duo{isolation:isolate}.duo img{aspect-ratio:1/1.1;object-position:95% center;background:var(--accent)}
-.duo .listen{font-weight:bold}
+section#music > .duo:first-child{grid-column:1;padding-right:10%}
+.duo picture{margin-top:22px;overflow:hidden}
+.duo img{display:block;aspect-ratio:1.5;transform:scale(1.48);transform-origin:95% 40%}
+.music-copy{align-self:center;max-width:68ch}
 h3+p{margin-top:16px}
 header{justify-content:flex-end}
 header nav{width:100%}
@@ -75,10 +110,10 @@ h1{font-size:28cqw;margin:0 0 6cqw -.055em;line-height:.78}
 .photos img{object-position:center 33%}
 .intro{padding:6cqw 0}
 .intro p{font-size:7.4cqw}
-.duo .listen{margin-top:5cqw}
-section:not(.cover),.duo,footer{display:flex;flex-direction:column;gap:24px;align-items:stretch}
+section:not(.cover),footer{display:flex;flex-direction:column;gap:24px;align-items:stretch}
 section:not(.cover),footer{padding:28px 0}
-.duo img{aspect-ratio:1.6}
+section#music > .duo:first-child{padding:0}
+.duo picture{margin-top:16px}
 footer nav{justify-content:start;gap:24px}
 }
 
@@ -86,10 +121,9 @@ footer nav{justify-content:start;gap:24px}
 :root[data-cover="moanin"]{--paper:#d5e9ca;--ink:#0b2117;--accent:#005639;--tint:#54c58b;}
 :root[data-cover="go"]{--paper:#fffaf0;--ink:#171718;--accent:#b33507;--title:#ed4907;--tint:#85c2e3;}
  :root[data-cover="panel"]{--paper:#f3ede1;--ink:#201f1c;--accent:#a73110;--tint:#f3e8d2}
-:root[data-cover="keynote"]{--paper:#d7ede8;--ink:#102027;--accent:#00605c;--tint:#66cfca}
-.photos img[src$="panel.png"]{object-position:26% center}
+:is(.photos,.speaker-photo,.thumb) img[src$="panel.png"]{object-position:26% center}
 /* Soften the second panelist above and below the speaker’s outstretched arm. */
-.photos img[src$="panel.png"] + .depth{
+:is(.photos,.speaker-photo,.thumb) img[src$="panel.png"] + .depth{
  position:absolute;inset:0;pointer-events:none;
  -webkit-backdrop-filter:blur(clamp(1.5px,.19vw,2.8px));
  backdrop-filter:blur(clamp(1.5px,.19vw,2.8px));
@@ -98,7 +132,6 @@ footer nav{justify-content:start;gap:24px}
  radial-gradient(ellipse 28% 21% at 16% 94%,#000 60%,transparent 100%);
  -webkit-mask-image:var(--soft);mask-image:var(--soft)
 }
-.photos img[src$="blue-stage.jpg"]{object-position:66% center}
 :root[data-cover="midnight"]{--paper:#090910;--ink:#c19bff;--accent:#65b8ff;--title:#329dff;--tint:#9480f8;}
 h1 em{color:var(--title)}
 .duo picture{display:block;background:var(--tint);isolation:isolate;width:100%}
@@ -118,6 +151,21 @@ header .plain:hover{background:var(--ink);color:var(--paper)}
 .jacket{position:absolute;inset:0 18% 0 0;overflow:hidden;background:var(--tint);isolation:isolate;box-shadow:5px 0 9px #0005}
 .vinyl{position:absolute;right:1%;width:80%;aspect-ratio:1;top:50%;transform:translateY(-50%);border-radius:50%;border:2px solid #111;box-shadow:0 3px 5px #0004,inset 0 0 0 2px #555,inset 0 0 0 5px #101010;
 background:repeating-radial-gradient(circle,#0005 0 1px,transparent 1px 3px),radial-gradient(circle,transparent 52%,#0009 52% 53%,transparent 53% 63%,#0009 63% 64%,transparent 64%),conic-gradient(from 35deg,#080808,#222 20deg,#888 33deg,#242424 47deg,#080808 64deg,#333 99deg,#111 123deg,#080808 180deg,#777 215deg,#111 245deg,#080808)}
+@media(max-width:740px) and (prefers-reduced-motion:no-preference){
+ .photos.cue-active{overflow:visible}
+ .cue-active .vinyl{overflow:hidden;animation:peek 3s ease-in-out .85s infinite}
+ .cue-active .vinyl::after{
+  content:"";position:absolute;inset:0;border-radius:50%;opacity:0;pointer-events:none;
+  background:conic-gradient(from 90deg,#fffc,transparent 20deg,transparent 337deg,#fff4 349deg,#fffc);
+  animation:glint 3s ease-in-out .85s infinite
+ }
+ @keyframes peek{0%,45%,100%{translate:0}21%{translate:min(11px,3vw)}}
+ @keyframes glint{
+  0%,4%{transform:rotate(-44deg);opacity:0}
+  21%{transform:rotate(0);opacity:.72}
+  41%,100%{transform:rotate(44deg);opacity:0}
+ }
+}
 @media(prefers-reduced-motion:no-preference){
  body,.duo picture,h1 em{transition:background-color .48s ease,color .48s ease}
 }
@@ -149,20 +197,15 @@ background:repeating-radial-gradient(circle,#0005 0 1px,transparent 1px 3px),rad
  .album-art{width:100%}
 }
 
-.landing{min-height:100svh;display:grid;grid-template-rows:auto 1fr;border-bottom:3px solid}
-main .notes{border-top:0}
-.cover{align-content:center}
 @media(min-width:741px){
- .cover{grid-template-rows:auto auto}
- .title{align-self:end}
- .intro{align-self:start;padding-top:4cqw}
- .meta{padding:0}
- .intro{padding-bottom:0}
+ .album-art{aspect-ratio:100/91}
+ .jacket{right:9%}
+ .vinyl{width:89%;right:0}
+ .title{padding-right:2cqw}
+ .meta{font-size:clamp(11px,1.5cqw,14px)}
+ main section.notes{padding-top:clamp(24px,calc(100svh - 41.4vw - 150px),44px)}
+ .cover:has(#album-note:not([hidden])){padding-bottom:94px}
 }
-@media(max-width:740px){
- .cover{justify-content:space-evenly}
-}
-
 /* Keep the gallery credit in the margin, outside the sleeve. */
 #album-note{
  position:absolute;z-index:2;letter-spacing:0;inset:100% 0 auto;width:100%;padding:12px 0 0;border:0;box-shadow:none;
@@ -171,14 +214,20 @@ main .notes{border-top:0}
 #credit{font-size:15px;margin-bottom:3px}
 #album-note a{color:var(--accent)}
 .hint{margin:0}
-@media(min-width:741px){
- .album-art{margin-block:clamp(0px,calc(100svh - 41cqw - 202px),94px) 94px}
-}
 @media(max-width:740px){
- .album-art{margin-bottom:84px}
+ .album-art:has(#album-note:not([hidden])){margin-bottom:84px}
  #album-note{padding-top:9px;font-size:12px}
  #credit{font-size:14px}
 }
+@media(min-width:741px){
+ .meta{padding-top:1.7cqw}
+ h1{margin-top:clamp(9px,calc(5cqw - 20px),3cqw)}
+ .intro{padding:2.7cqw 0 1.1cqw}
+}
+
+footer{flex-wrap:wrap;row-gap:24px}
+footer p{flex-basis:100%;font:normal 18px/1.45 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.025em;text-wrap:balance}
+@media(max-width:740px){footer p{flex-basis:auto}}
 </style>
 </head>
 <body id="top">
@@ -201,13 +250,25 @@ main .notes{border-top:0}
 <div class="intro"><p>Founder, angel investor,<br>jazz saxophonist.</p></div>
 </section>
 </div>
-<section class="notes"><h2>About</h2><div><p>I co-founded my first company, <a rel="noopener" href="https://athenahq.ai/announcement">AthenaHQ</a>, and sold it at 24. I now lead AEO as VP/GM at <a rel="noopener" href="https://www.bloomreach.com/">Bloomreach</a>.</p>
+<section class="notes"><h2>About</h2><div><p>I co-founded <a rel="noopener" href="https://athenahq.ai/announcement">AthenaHQ</a> and sold it at 24. We serve 300+ global customers including Coinbase, Cisco, Oura, and SoFi. I now lead answer engine optimization at <a rel="noopener" href="https://www.bloomreach.com/">Bloomreach</a>.</p>
 <p>I studied math and computer science at Columbia. Before AthenaHQ, I worked at Google, in the U.S. government, and at AI startups and scale-ups.</p>
 <p class="press">Featured in <a rel="noopener" href="https://www.forbes.com/sites/josipamajic/2025/06/17/the-wild-west-of-ai-search-and-how-one-startup-is-helping-brands-navigate-the-post-google-era/">Forbes</a>, <a rel="noopener" href="https://www.wsj.com/tech/ai/ai-optimization-startups-google-search-ee4c561a">The Wall Street Journal</a>, <a rel="noopener" target="_blank" href="https://hbr.org/podcast/2026/09/how-geo-is-changing-the-role-of-brand-manager?ab=HP-latest-1">Harvard Business Review</a>, <a rel="noopener" href="https://www.youtube.com/watch?v=7DRqWYaNnJE">Notion</a>, and a <a rel="noopener" href="https://store.hbr.org/product/athenahq-building-brands-for-ai-search/527016?sku=527016-PDF-ENG">Harvard Business School case</a>.</p>
 </div></section>
 
 
-<section id="speaking"><h2>Speaking</h2>
+<section id="speaking">
+<div class="speaker-rail">
+<h2>Speaking</h2>
+<figure class="speaker-gallery" aria-label="Speaking photos">
+<button class="speaker-photo" aria-label="Show next speaking photo"><img loading="lazy" src="images/profile.jpg" alt="Andrew speaking onstage at AthenaHQ"><span class="depth" aria-hidden="true"></span></button>
+<div class="speaker-thumbs"></div>
+<figcaption>
+<output aria-live="polite"></output>
+<button aria-label="Previous speaking photo">←</button>
+<button aria-label="Next speaking photo">→</button>
+</figcaption>
+</figure>
+</div>
 <div class="harvard">Harvard Business School
 <small>Guest discussion with Professor Julian De Freitas on building brands for AI search</small>
 <div class="resources">
@@ -218,13 +279,14 @@ main .notes{border-top:0}
 <a rel="noopener" href="https://www.youtube.com/watch?v=7DRqWYaNnJE"><div>Notion<small>Watch the podcast on YouTube</small></div></a>
 <a rel="noopener" href="https://brightonseo.com/events/san-diego-2025/talks/whats-next-for-google-and-openai-from-former-google-search-pm"><div>brightonSEO<small>San Diego · What’s next for Google and OpenAI?</small></div></a>
 </section>
-<section id="music"><h2>Music</h2><div class="duo"><picture><img src="images/projects/flute.jpg" loading="lazy" alt="Andrew playing flute with a jazz ensemble"></picture>
-<div><p>In high school, I focused intensely on becoming a professional jazz musician. I led my own band, wrote songs, and played in the Princeton High School Studio Band, which inspired the Oscar-winning film <a rel="noopener" href="https://www.youtube.com/watch?v=yJ5r1TVR5Ao"><em>Whiplash</em></a>.</p><p>I play jazz saxophone and flute. I also compose and arrange music.</p>
+<section id="music"><div class="duo"><h2>Music</h2><picture><img src="images/projects/flute.jpg" loading="lazy" alt="Andrew playing flute with a jazz ensemble"></picture></div>
+<div class="duo music-copy">
+<p>In high school, I focused intensely on becoming a professional jazz musician. I led my own band, wrote songs, and played in the Princeton High School Studio Band, which inspired the Oscar-winning film <a rel="noopener" href="https://www.youtube.com/watch?v=yJ5r1TVR5Ao"><em>Whiplash</em></a>.</p><p>I play jazz saxophone and flute. I also compose and arrange music.</p>
 <p>I’ve performed on three continents, in venues ranging from a 500-year-old chapel to the Kennedy Center in Washington, D.C.</p>
-<a class="listen" rel="noopener" href="https://www.youtube.com/watch?v=CHXIDYS8Nok"><b aria-hidden="true">▶</b> Listen to a song I wrote</a></div></div></section>
+</div></section>
 
 </main>
-<footer id="contact"><a target="_self" href="mailto:andrew.yan@columbia.edu">andrew.yan [at] columbia.edu</a><nav><a rel="noopener" href="https://www.linkedin.com/in/andrew-yan-10a191151/">LinkedIn ↗</a><a rel="noopener" href="https://github.com/andrewyan200">GitHub ↗</a><a target="_self" href="#top">Top ↑</a></nav></footer>
+<footer id="contact"><p>I’m usually up for meeting exceptional people building things, making music, or pursuing something a little unreasonable.</p><a target="_self" href="mailto:andrew.yan@columbia.edu">andrew.yan [at] columbia.edu</a><nav><a rel="noopener" href="https://www.linkedin.com/in/andrew-yan-10a191151/">LinkedIn ↗</a><a rel="noopener" href="https://github.com/andrewyan200">GitHub ↗</a><a target="_self" href="#top">Top ↑</a></nav></footer>
 <script>
 const album = [
  ['images/casual1.jpg','Andrew overlooking the Golden Gate Bridge','go','Go!','Dexter Gordon'],
@@ -233,9 +295,43 @@ const album = [
  ['images/projects/panel.png','Andrew speaking into a microphone during a panel discussion','panel','Cool Struttin’','Sonny Clark'],
  ['images/projects/flute.jpg','Andrew playing flute with a jazz ensemble','moanin','Moanin’','Art Blakey and the Jazz Messengers'],
  ['images/projects/backstage.jpg','Andrew holding a saxophone in red light','sidewinder','The Sidewinder','Lee Morgan'],
- ['images/projects/blue-stage.jpg','Andrew presenting on a conference stage','keynote','Speak No Evil','Wayne Shorter'],
  ['images/projects/club.png','Andrew soloing on saxophone with a live band','else','Somethin’ Else','Cannonball Adderley']
 ];
+const speakingPhotos = ['midnight','panel'].map(theme => album.find(item => item[2] === theme));
+speakingPhotos.push(
+ ['images/projects/blue-stage.jpg','Andrew presenting on a conference stage'],
+ ['images/projects/hbs-room.jpg','Andrew speaking in a Harvard Business School classroom'],
+ ['images/projects/commerce-next.jpg','Andrew in an interview at CommerceNext']
+);
+const gallery = document.querySelector('.speaker-gallery');
+const speakerImage = gallery.querySelector('img');
+const counter = gallery.querySelector('output');
+let slide = 0;
+const thumbs = speakingPhotos.map(([src, alt], i) => {
+ const button = gallery.querySelector('.speaker-photo').cloneNode(true);
+ button.className = 'thumb';
+ button.setAttribute('aria-label', 'Show ' + alt);
+ const img = button.querySelector('img');
+ img.src = src;
+ img.alt = '';
+ button.onclick = () => showSpeaker(i - slide);
+ gallery.querySelector('.speaker-thumbs').append(button);
+ return button;
+});
+function showSpeaker(step) {
+ slide = (slide + step + speakingPhotos.length) % speakingPhotos.length;
+ const [src, alt] = speakingPhotos[slide];
+ speakerImage.src = src;
+ speakerImage.alt = alt;
+ thumbs.forEach((thumb,i) => thumb.setAttribute('aria-pressed', i === slide));
+ counter.textContent = String(slide+1).padStart(2,'0') + ' / ' + String(speakingPhotos.length).padStart(2,'0');
+ counter.setAttribute('aria-label', alt + ', photo ' + (slide+1) + ' of ' + speakingPhotos.length);
+}
+gallery.querySelector('.speaker-photo').onclick = () => showSpeaker(1);
+gallery.querySelector('figcaption button:first-of-type').onclick = () => showSpeaker(-1);
+gallery.querySelector('figcaption button:last-of-type').onclick = () => showSpeaker(1);
+showSpeaker(0);
+
 album.push(...album.splice(0,2));
 let index = 0;
 const photos=document.querySelector('.photos');
@@ -248,12 +344,12 @@ function displayNote(visible,delay=0){
  clearTimeout(timer);
  note.hidden=!visible;
  if(delay) timer=setTimeout(()=>{
-  if(!note.contains(document.activeElement) && !(matchMedia('(hover:hover)').matches && note.matches(':hover'))) displayNote(false);
+  if(!note.contains(document.activeElement) && !(matchMedia('(hover:hover)').matches && art.matches(':hover'))) displayNote(false);
  },delay);
 }
- vinyl.onpointerenter=e=>{
-  if(e.pointerType==='mouse' && e.target===vinyl && note.hidden) displayNote(true);
- };
+photos.onpointerenter=e=>{
+ if(e.pointerType==='mouse') displayNote(true);
+};
  photos.onfocus=()=>{if(photos.matches(':focus-visible')) displayNote(true)};
 art.onpointerleave=e=>{
  if(e.pointerType==='mouse' && !note.contains(document.activeElement)) displayNote(false);
@@ -268,6 +364,17 @@ document.addEventListener('keydown',e=>{
 });
 const nextPhoto=new Image();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+// Keep the separate comparison preview in control of its own effects.
+if(window.self===window.top && 'IntersectionObserver' in window){
+ const cueObserver=new IntersectionObserver(([entry])=>{
+  photos.classList.toggle('cue-active',entry.intersectionRatio>=.5);
+ },{threshold:.5});
+ cueObserver.observe(photos);
+ photos.addEventListener('click',()=>{
+  cueObserver.disconnect();
+  photos.classList.remove('cue-active');
+ },{once:true});
+}
 let turn=0;
 photos.onclick=async()=>{
  const id=++turn;
@@ -276,7 +383,7 @@ photos.onclick=async()=>{
  if(id!==turn) return;
  displayNote(true,5500);
  jacket.querySelector('.previous')?.remove();
- vinyl.getAnimations().forEach(a=>a.cancel());
+ vinyl.getAnimations().filter(a=>a.animationName!=='spin-record').forEach(a=>a.cancel());
  if(reduced.matches || !photos.animate){
   showCover(next);
   return;
@@ -312,5 +419,6 @@ function showCover(i){
 const requested = new URLSearchParams(location.search).get('photo');
 const start = album.findIndex(item => item[2] === (requested === 'stage' ? 'midnight' : requested));
 showCover(start >= 0 ? start : 0);
+
 </script>
 </body></html>
