@@ -151,7 +151,7 @@ header .plain:hover{background:var(--ink);color:var(--paper)}
 .jacket{position:absolute;inset:0 18% 0 0;overflow:hidden;background:var(--tint);isolation:isolate;box-shadow:5px 0 9px #0005}
 .vinyl{position:absolute;right:1%;width:80%;aspect-ratio:1;top:50%;transform:translateY(-50%);border-radius:50%;border:2px solid #111;box-shadow:0 3px 5px #0004,inset 0 0 0 2px #555,inset 0 0 0 5px #101010;
 background:repeating-radial-gradient(circle,#0005 0 1px,transparent 1px 3px),radial-gradient(circle,transparent 52%,#0009 52% 53%,transparent 53% 63%,#0009 63% 64%,transparent 64%),conic-gradient(from 35deg,#080808,#222 20deg,#888 33deg,#242424 47deg,#080808 64deg,#333 99deg,#111 123deg,#080808 180deg,#777 215deg,#111 245deg,#080808)}
-@media(max-width:740px) and (prefers-reduced-motion:no-preference){
+@media(prefers-reduced-motion:no-preference){
  .photos.cue-active{overflow:visible}
  .cue-active .vinyl{overflow:hidden;animation:peek 3s ease-in-out .85s infinite}
  .cue-active .vinyl::after{
