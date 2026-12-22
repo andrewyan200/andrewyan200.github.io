@@ -85,6 +85,20 @@ footer nav{justify-content:start;gap:24px}
 :root{--tint:#3688ee;--title:var(--accent)}
 :root[data-cover="moanin"]{--paper:#d5e9ca;--ink:#0b2117;--accent:#005639;--tint:#54c58b;}
 :root[data-cover="go"]{--paper:#fffaf0;--ink:#171718;--accent:#b33507;--title:#ed4907;--tint:#85c2e3;}
+ :root[data-cover="panel"]{--paper:#f3ede1;--ink:#201f1c;--accent:#a73110;--tint:#f3e8d2}
+:root[data-cover="keynote"]{--paper:#d7ede8;--ink:#102027;--accent:#00605c;--tint:#66cfca}
+.photos img[src$="panel.png"]{object-position:26% center}
+/* Soften the second panelist above and below the speaker’s outstretched arm. */
+.photos img[src$="panel.png"] + .depth{
+ position:absolute;inset:0;pointer-events:none;
+ -webkit-backdrop-filter:blur(clamp(1.5px,.19vw,2.8px));
+ backdrop-filter:blur(clamp(1.5px,.19vw,2.8px));
+ --soft:radial-gradient(ellipse 17% 17% at 14% 50%,#000 68%,transparent 100%),
+ radial-gradient(ellipse 13% 11% at 23% 59%,#000 40%,transparent 100%),
+ radial-gradient(ellipse 28% 21% at 16% 94%,#000 60%,transparent 100%);
+ -webkit-mask-image:var(--soft);mask-image:var(--soft)
+}
+.photos img[src$="blue-stage.jpg"]{object-position:66% center}
 :root[data-cover="midnight"]{--paper:#090910;--ink:#c19bff;--accent:#65b8ff;--title:#329dff;--tint:#9480f8;}
 h1 em{color:var(--title)}
 .duo picture{display:block;background:var(--tint);isolation:isolate;width:100%}
@@ -176,7 +190,7 @@ main .notes{border-top:0}
 <div class="title"><div class="meta">San Francisco</div>
 <h1>andrew <em>yan</em></h1></div>
 <div class="album-art">
-<button class="photos" aria-label="Show next photo and album palette"><span class="vinyl" aria-hidden="true"></span><span class="jacket"><img id="portrait" src="images/projects/jazz.jpg" alt="Andrew playing saxophone on stage"><svg class="signature" aria-hidden="true" width="115" xmlns="http://www.w3.org/2000/svg" viewBox="-5 -6 650 165" stroke="white" stroke-linecap="round" stroke-width="8" fill="none"><path pathLength="1" transform="translate(0 0)" d="M164.945 28C164.945 28 185.5 20 191 8.50001C193 -0.99999 175.055 1 160 2.5C137.113 4.78025 110 17.5 102 21C94.4452 24.3052 44.9447 59 29.9447 74C14.9447 89 5.94466 95.2569 1.94466 111.257C-2.05534 126.457 7.61133 132.924 12.9447 134.257C12.9447 134.257 19 133.5 29.9447 127.257C46.7375 117.678 111.945 67.9235 141.945 43.2569C114.945 62.5902 62.7447 103.257 69.9447 111.257C77.1447 119.257 136.278 105.257 164.945 97.2569C183.945 90.5902 222.745 78.4569 225.945 83.2569"/><path pathLength="1" transform="translate(238 0)" d="M1 6V0"/><path pathLength="1" transform="translate(240 0)" d="M40 82C199 -38 120.731 39.6762 106 63C94 82 166.859 33.6419 183 25.2317C216 8.03673 218.326 -8.96326 209.326 8.03674C202.126 21.6367 177.659 45.0368 166.326 55.0368C114.659 89.3701 9.32577 156.237 1.32577 149.037C-6.67423 141.837 134.659 80.0368 206.326 50.0368C238.326 32.4368 162.326 80.0368 120.326 106.037C125.992 105.37 141.126 101.637 156.326 92.0368C175.326 80.0368 226.326 43.0368 227.326 55.0368C228.326 67.0368 203.326 65.0368 209.326 74.0368C215.326 83.0368 371.257 21.0811 376 19.5C382 17.5 396.659 12.0367 405.326 8.03674"/></svg></span></button>
+<button class="photos" aria-label="Show next photo and album palette"><span class="vinyl" aria-hidden="true"></span><span class="jacket"><img id="portrait" src="images/projects/jazz.jpg" alt="Andrew playing saxophone on stage"><span class="depth" aria-hidden="true"></span><svg class="signature" aria-hidden="true" width="115" xmlns="http://www.w3.org/2000/svg" viewBox="-5 -6 650 165" stroke="white" stroke-linecap="round" stroke-width="8" fill="none"><path pathLength="1" transform="translate(0 0)" d="M164.945 28C164.945 28 185.5 20 191 8.50001C193 -0.99999 175.055 1 160 2.5C137.113 4.78025 110 17.5 102 21C94.4452 24.3052 44.9447 59 29.9447 74C14.9447 89 5.94466 95.2569 1.94466 111.257C-2.05534 126.457 7.61133 132.924 12.9447 134.257C12.9447 134.257 19 133.5 29.9447 127.257C46.7375 117.678 111.945 67.9235 141.945 43.2569C114.945 62.5902 62.7447 103.257 69.9447 111.257C77.1447 119.257 136.278 105.257 164.945 97.2569C183.945 90.5902 222.745 78.4569 225.945 83.2569"/><path pathLength="1" transform="translate(238 0)" d="M1 6V0"/><path pathLength="1" transform="translate(240 0)" d="M40 82C199 -38 120.731 39.6762 106 63C94 82 166.859 33.6419 183 25.2317C216 8.03673 218.326 -8.96326 209.326 8.03674C202.126 21.6367 177.659 45.0368 166.326 55.0368C114.659 89.3701 9.32577 156.237 1.32577 149.037C-6.67423 141.837 134.659 80.0368 206.326 50.0368C238.326 32.4368 162.326 80.0368 120.326 106.037C125.992 105.37 141.126 101.637 156.326 92.0368C175.326 80.0368 226.326 43.0368 227.326 55.0368C228.326 67.0368 203.326 65.0368 209.326 74.0368C215.326 83.0368 371.257 21.0811 376 19.5C382 17.5 396.659 12.0367 405.326 8.03674"/></svg></span></button>
 <aside id="album-note" hidden>
 <span id="credit" aria-live="polite"></span>
 <span class="source">Inspired by vinyl jazz records from <a href="https://store.bluenote.com/collections/classic-vinyl-series" rel="noopener noreferrer">Blue Note Records</a>.</span>
@@ -216,8 +230,10 @@ const album = [
  ['images/casual1.jpg','Andrew overlooking the Golden Gate Bridge','go','Go!','Dexter Gordon'],
  ['images/profile.jpg','Andrew speaking onstage at AthenaHQ','midnight','Midnight Blue','Kenny Burrell'],
  ['images/projects/jazz.jpg','Andrew playing saxophone on stage','train','Blue Train','John Coltrane'],
+ ['images/projects/panel.png','Andrew speaking into a microphone during a panel discussion','panel','Cool Struttin’','Sonny Clark'],
  ['images/projects/flute.jpg','Andrew playing flute with a jazz ensemble','moanin','Moanin’','Art Blakey and the Jazz Messengers'],
  ['images/projects/backstage.jpg','Andrew holding a saxophone in red light','sidewinder','The Sidewinder','Lee Morgan'],
+ ['images/projects/blue-stage.jpg','Andrew presenting on a conference stage','keynote','Speak No Evil','Wayne Shorter'],
  ['images/projects/club.png','Andrew soloing on saxophone with a live band','else','Somethin’ Else','Cannonball Adderley']
 ];
 album.push(...album.splice(0,2));
@@ -272,7 +288,7 @@ photos.onclick=async()=>{
  previous.style.backgroundColor=getComputedStyle(jacket).backgroundColor;
  const oldPhoto=document.querySelector('#portrait').cloneNode();
  oldPhoto.removeAttribute('id');
- previous.append(oldPhoto);
+ previous.append(oldPhoto,jacket.querySelector('.depth').cloneNode());
  jacket.append(previous);
  showCover(next);
  vinyl.animate([{filter:'brightness(1)'},{filter:'brightness(1.55)'},{filter:'brightness(1)'}],{duration:520,easing:'ease-in-out'});
