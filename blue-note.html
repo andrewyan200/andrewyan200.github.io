@@ -51,7 +51,12 @@ h3,#speaking > a,.harvard{font-size:clamp(26px,3vw,43px);line-height:1.03;font-w
 .essay,#speaking > a{display:flex;justify-content:space-between;gap:15px}
 .essay p{margin-top:12px;max-width:620px}
 .essay span,#speaking > a:after{font:30px Arial;color:var(--accent)}
-#speaking > a:after{content:"↗"}
+#speaking > a::after,.resources a::after,footer nav a[href^="https"]::after{
+ content:"";display:inline-block;width:.8em;height:.8em;flex:none;background:currentColor;
+ clip-path:polygon(0 91%,79% 12%,26% 12%,26% 0,100% 0,100% 74%,88% 74%,88% 21%,9% 100%);
+ margin-left:.3em
+}
+#speaking > a::after{margin:.12em 0 0}
 #speaking > :is(.harvard,a){border-top:1px solid;padding-top:20px}
 section#speaking,section#music{grid-template-columns:39% 61%}
 section#speaking > .speaker-rail{grid-column:1;grid-row:1 / span 4;padding-right:10%}
@@ -272,8 +277,8 @@ footer p{flex-basis:100%;font:normal 18px/1.45 "Helvetica Neue",Arial,sans-serif
 <div class="harvard">Harvard Business School
 <small>Guest discussion with Professor Julian De Freitas on building brands for AI search</small>
 <div class="resources">
-<a rel="noopener" target="_blank" href="https://hbr.org/podcast/2026/09/how-geo-is-changing-the-role-of-brand-manager?ab=HP-latest-1">Listen to HBR’s <em>Cold Call</em> ↗</a>
-<a rel="noopener" target="_blank" href="https://store.hbr.org/product/athenahq-building-brands-for-ai-search/527016?sku=527016-PDF-ENG">View the HBS case ↗</a>
+<a rel="noopener" target="_blank" href="https://hbr.org/podcast/2026/09/how-geo-is-changing-the-role-of-brand-manager?ab=HP-latest-1">Listen to HBR’s <em>Cold Call</em></a>
+<a rel="noopener" target="_blank" href="https://store.hbr.org/product/athenahq-building-brands-for-ai-search/527016?sku=527016-PDF-ENG">View the HBS case</a>
 </div></div>
 <a rel="noopener" href="https://events.cmoalliance.com/location/growth/speaker/andrewyan"><div>Chief Growth Officer Summit<small>Silicon Valley · Why AI search monitoring failed and what actually moves the needle</small></div></a>
 <a rel="noopener" href="https://www.youtube.com/watch?v=7DRqWYaNnJE"><div>Notion<small>Watch the podcast on YouTube</small></div></a>
@@ -286,7 +291,7 @@ footer p{flex-basis:100%;font:normal 18px/1.45 "Helvetica Neue",Arial,sans-serif
 </div></section>
 
 </main>
-<footer id="contact"><p>Am usually up for meeting exceptional people building things, making music, or pursuing something a little unreasonable.</p><a target="_self" href="mailto:andrew.yan@columbia.edu">andrew.yan [at] columbia.edu</a><nav><a rel="noopener" href="https://www.linkedin.com/in/andrew-yan-10a191151/">LinkedIn ↗</a><a rel="noopener" href="https://github.com/andrewyan200">GitHub ↗</a><a target="_self" href="#top">Top ↑</a></nav></footer>
+<footer id="contact"><p>Am usually up for meeting exceptional people building things, making music, or pursuing something a little unreasonable.</p><a target="_self" href="mailto:andrew.yan@columbia.edu">andrew.yan [at] columbia.edu</a><nav><a rel="noopener" href="https://www.linkedin.com/in/andrew-yan-10a191151/">LinkedIn</a><a rel="noopener" href="https://github.com/andrewyan200">GitHub</a><a target="_self" href="#top">Top ↑</a></nav></footer>
 <script>
 const album = [
  ['images/casual1.jpg','Andrew overlooking the Golden Gate Bridge','go','Go!','Dexter Gordon'],
